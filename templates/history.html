@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GradePro | History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .history {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 20px;
+        }
+
+        .history-header {
+            margin-bottom: 30px;
+        }
+
+        .history-header h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .history-header p {
+            color: #747b90;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            overflow-x: auto;
+            box-shadow: 0 15px 40px rgba(50,55,100,.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            background: #f2f1ff;
+            color: #5146a8;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eeeef4;
+        }
+
+        .grade-badge {
+            padding: 6px 12px;
+            background: #ebe9ff;
+            color: #5146a8;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .pass {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Grade<span>Pro</span>
+    </div>
+
+    <nav>
+
+        <a href="/">Calculator</a>
+
+        <a href="/history">History</a>
+
+    </nav>
+
+</header>
+
+
+<main class="history">
+
+    <section class="history-header">
+
+        <div class="badge">
+            🗂️ Academic Records
+        </div>
+
+        <h1>
+            Result History
+        </h1>
+
+        <p>
+            Previously calculated student results.
+        </p>
+
+    </section>
+
+
+    <div class="table-container">
+
+        {% if results %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Student</th>
+
+                    <th>Roll Number</th>
+
+                    <th>Total</th>
+
+                    <th>Percentage</th>
+
+                    <th>Grade</th>
+
+                    <th>Status</th>
+
+                    <th>Date</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for result in results %}
+
+                <tr>
+
+                    <td>
+                        {{ result.student_name }}
+                    </td>
+
+                    <td>
+                        {{ result.roll_number }}
+                    </td>
+
+                    <td>
+                        {{ "%.0f"|format(result.total) }}
+                    </td>
+
+                    <td>
+                        {{ "%.2f"|format(result.percentage) }}%
+                    </td>
+
+                    <td>
+
+                        <span class="grade-badge">
+                            {{ result.grade }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {% if result.status == "Pass" %}
+
+                        <span class="pass">
+                            Pass
+                        </span>
+
+                        {% else %}
+
+                        <span class="fail">
+                            Fail
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ result.created_at }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>
+            No results have been calculated yet.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

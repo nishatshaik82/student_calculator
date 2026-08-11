@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GradePro | Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .result-page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 50px 20px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .result-header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .result-header p {
+            color: #747b90;
+        }
+
+        .student-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(50,55,100,.1);
+            margin-bottom: 25px;
+        }
+
+        .student-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .student-card p {
+            color: #666d82;
+            margin-top: 6px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns:
+                repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(50,55,100,.08);
+        }
+
+        .stat h3 {
+            color: #777d91;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .stat strong {
+            font-size: 30px;
+            color: #6757e8;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .result-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(50,55,100,.08);
+        }
+
+        .result-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .subject-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #eeeef4;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 13px;
+            background: #f0efff;
+            color: #5146a8;
+            line-height: 1.6;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .actions a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 12px;
+            background: #6757e8;
+            color: white;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        @media(max-width:700px) {
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Grade<span>Pro</span>
+    </div>
+
+    <nav>
+
+        <a href="/">Calculator</a>
+
+        <a href="/history">History</a>
+
+    </nav>
+
+</header>
+
+
+<main class="result-page">
+
+
+    <section class="result-header">
+
+        <div class="badge">
+            🎉 Result Generated Successfully
+        </div>
+
+        <h1>
+            Academic Performance
+        </h1>
+
+        <p>
+            Here's your detailed performance analysis.
+        </p>
+
+    </section>
+
+
+    <section class="student-card">
+
+        <h2>
+            {{ student_name }}
+        </h2>
+
+        <p>
+            Roll Number: {{ roll_number }}
+        </p>
+
+        <p>
+            Performance Level: <strong>{{ level }}</strong>
+        </p>
+
+    </section>
+
+
+    <section class="stats">
+
+        <div class="stat">
+
+            <h3>Total Marks</h3>
+
+            <strong>
+                {{ "%.0f"|format(total) }}
+            </strong>
+
+            <p>/ 500</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h3>Percentage</h3>
+
+            <strong>
+                {{ "%.2f"|format(percentage) }}%
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h3>Grade</h3>
+
+            <strong>
+                {{ grade }}
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h3>Status</h3>
+
+            <strong>
+                {{ status }}
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <section class="result-grid">
+
+
+        <div class="result-box">
+
+            <h2>📚 Subject Performance</h2>
+
+
+            {% for subject, mark in marks.items() %}
+
+            <div class="subject-row">
+
+                <span>
+                    {{ subject }}
+                </span>
+
+                <strong>
+                    {{ mark }}/100
+                </strong>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="result-box">
+
+            <h2>📈 Performance Analysis</h2>
+
+            <p>
+                <strong>Strongest Subject</strong>
+            </p>
+
+            <p>
+                {{ highest_subject }}
+            </p>
+
+            <br>
+
+            <p>
+                <strong>Needs Most Attention</strong>
+            </p>
+
+            <p>
+                {{ lowest_subject }}
+            </p>
+
+
+            <div class="feedback">
+
+                💡 {{ feedback }}
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <div class="actions">
+
+        <a href="/">
+            Calculate Another Result
+        </a>
+
+        <a href="/history">
+            View Result History
+        </a>
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

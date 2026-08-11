@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GradePro | Student Performance Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Grade<span>Pro</span>
+    </div>
+
+    <nav>
+
+        <a href="/">Calculator</a>
+
+        <a href="/history">History</a>
+
+    </nav>
+
+</header>
+
+
+<main class="hero">
+
+    <section class="intro">
+
+        <div class="badge">
+            🎓 Student Academic Analytics
+        </div>
+
+        <h1>
+            Understand your
+            <span>academic performance.</span>
+        </h1>
+
+        <p>
+            GradePro calculates your results, analyzes your
+            performance and gives personalized academic feedback.
+        </p>
+
+    </section>
+
+
+    <section class="calculator-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Calculate Result</h2>
+
+                <p>
+                    Enter student information and marks
+                </p>
+
+            </div>
+
+            <div class="icon">
+                📊
+            </div>
+
+        </div>
+
+
+        {% if error %}
+
+        <div class="error">
+            ⚠️ {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <form action="/calculate"
+              method="POST">
+
+
+            <div class="section-title">
+                Student Information
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="student_name"
+                        placeholder="Enter your name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Roll Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="roll_number"
+                        placeholder="Enter roll number"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-title">
+                Subject Marks
+            </div>
+
+
+            <div class="subjects">
+
+
+                <div class="subject">
+
+                    <div class="subject-icon">
+                        🐍
+                    </div>
+
+                    <div class="subject-name">
+                        Python
+                    </div>
+
+                    <input
+                        type="number"
+                        name="python"
+                        min="0"
+                        max="100"
+                        placeholder="0"
+                        required>
+
+                </div>
+
+
+                <div class="subject">
+
+                    <div class="subject-icon">
+                        🧠
+                    </div>
+
+                    <div class="subject-name">
+                        Data Structures
+                    </div>
+
+                    <input
+                        type="number"
+                        name="data_structures"
+                        min="0"
+                        max="100"
+                        placeholder="0"
+                        required>
+
+                </div>
+
+
+                <div class="subject">
+
+                    <div class="subject-icon">
+                        🗄️
+                    </div>
+
+                    <div class="subject-name">
+                        DBMS
+                    </div>
+
+                    <input
+                        type="number"
+                        name="dbms"
+                        min="0"
+                        max="100"
+                        placeholder="0"
+                        required>
+
+                </div>
+
+
+                <div class="subject">
+
+                    <div class="subject-icon">
+                        🌐
+                    </div>
+
+                    <div class="subject-name">
+                        Computer Networks
+                    </div>
+
+                    <input
+                        type="number"
+                        name="computer_networks"
+                        min="0"
+                        max="100"
+                        placeholder="0"
+                        required>
+
+                </div>
+
+
+                <div class="subject">
+
+                    <div class="subject-icon">
+                        💻
+                    </div>
+
+                    <div class="subject-name">
+                        Operating Systems
+                    </div>
+
+                    <input
+                        type="number"
+                        name="operating_systems"
+                        min="0"
+                        max="100"
+                        placeholder="0"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <button type="submit"
+                    class="calculate-btn">
+
+                Calculate My Grade
+
+                <span>→</span>
+
+            </button>
+
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        GradePro © 2026 | Student Academic Performance Analyzer
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
